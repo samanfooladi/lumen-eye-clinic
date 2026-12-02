@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ink: #0b0a09;
+  --color-ink-2: #12110e;
+  --color-ivory: #f3ede2;
+  --color-ivory-dim: #a9a296;
+  --color-gold: #c6a25a;
+  --color-gold-soft: #dcc69a;
+
+  --font-serif: var(--font-cormorant), "Times New Roman", serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  background: var(--color-ink);
+  color: var(--color-ivory);
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+
+/* Mask reveal: the wrapper clips, the inner line slides up into view. */
+.mask {
+  overflow: hidden;
+}
+
+/* Initial (pre-animation) states only when motion is allowed, so reduced-motion
+   and no-JS visitors always get fully visible content. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    transform: translateY(110%);
+  }
+  .fade {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .scrub-block {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* Scroll cue */
+@keyframes cue {
+  0% { transform: translateY(-100%); }
+  60%, 100% { transform: translateY(100%); }
+}
+.cue-line {
+  animation: cue 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cue-line { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* Thin gold accent hairline above every section after the hero. */
+main > section + section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(220px, 40vw);
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--color-gold) 55%, transparent), transparent);
+  z-index: 5;
+}
